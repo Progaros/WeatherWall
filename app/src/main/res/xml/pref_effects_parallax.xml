@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory android:title="@string/pref_effects_parallax_cat_basics_title">
+        <SeekBarPreference
+            android:key="pref_parallax_strength"
+            android:title="@string/pref_parallax_strength_title"
+            android:summary="@string/pref_parallax_strength_summary"
+            android:defaultValue="16"
+            android:max="100"
+            app:min="1"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="true" />
+
+        <SeekBarPreference
+            android:key="pref_parallax_depth"
+            android:title="@string/pref_parallax_depth_title"
+            android:summary="@string/pref_parallax_depth_summary"
+            android:defaultValue="70"
+            android:max="100"
+            app:min="0"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="true" />
+
+        <SeekBarPreference
+            android:key="pref_parallax_max_offset"
+            android:title="@string/pref_parallax_max_offset_title"
+            android:summary="@string/pref_parallax_max_offset_summary"
+            android:defaultValue="30"
+            android:max="40"
+            app:min="2"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="true" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_parallax_invert_x"
+            android:title="@string/pref_parallax_invert_x_title"
+            android:summary="@string/pref_parallax_invert_x_summary"
+            android:defaultValue="false" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_parallax_invert_y"
+            android:title="@string/pref_parallax_invert_y_title"
+            android:summary="@string/pref_parallax_invert_y_summary"
+            android:defaultValue="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/pref_cat_advanced_title">
+        <Preference
+            android:key="pref_nav_parallax_advanced"
+            android:title="@string/pref_nav_parallax_advanced_title"
+            android:summary="@string/pref_nav_parallax_advanced_summary"
+            app:fragment="info.olli.weatherlwp.settings.XmlPreferenceFragment">
+            <extra android:name="xml" android:value="pref_effects_parallax_advanced" />
+        </Preference>
+    </PreferenceCategory>
+
+</PreferenceScreen>

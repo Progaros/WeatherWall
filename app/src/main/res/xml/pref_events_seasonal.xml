@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory android:title="@string/pref_events_seasonal_cat_active_title">
+        <SwitchPreferenceCompat
+            android:key="pref_christmas_enabled"
+            android:title="@string/pref_events_seasonal_cat_2_title"
+            android:summary="@string/pref_christmas_enabled_summary"
+            android:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_newyear_enabled"
+            android:title="@string/pref_events_seasonal_cat_3_title"
+            android:summary="@string/pref_newyear_enabled_summary"
+            android:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_cn_newyear_enabled"
+            android:title="@string/pref_events_seasonal_cat_4_title"
+            android:summary="@string/pref_cn_newyear_enabled_summary"
+            android:defaultValue="false" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_st_patricks_enabled"
+            android:title="@string/pref_events_seasonal_cat_5_title"
+            android:summary="@string/pref_st_patricks_enabled_summary"
+            android:defaultValue="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/pref_cat_advanced_title">
+        <Preference
+            android:key="pref_nav_holidays_advanced"
+            android:title="@string/pref_nav_holidays_advanced_title"
+            android:summary="@string/pref_nav_holidays_advanced_summary"
+            app:fragment="info.olli.weatherlwp.settings.XmlPreferenceFragment">
+            <extra android:name="xml" android:value="pref_events_seasonal_advanced" />
+        </Preference>
+    </PreferenceCategory>
+
+</PreferenceScreen>

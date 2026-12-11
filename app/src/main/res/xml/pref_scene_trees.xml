@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory android:title="@string/pref_scene_cat_7_title">
+        <SeekBarPreference
+            android:key="pref_leaf_tree_ratio"
+            android:title="@string/pref_leaf_tree_ratio_title"
+            android:summary="@string/pref_leaf_tree_ratio_summary"
+            android:defaultValue="50"
+            android:max="100"
+            app:min="0"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="true" />
+
+        <SeekBarPreference
+            android:key="pref_tree_size"
+            android:title="@string/pref_tree_size_title"
+            android:summary="@string/pref_tree_size_summary"
+            android:defaultValue="100"
+            android:max="200"
+            app:min="25"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="true" />
+
+        <SeekBarPreference
+            android:key="pref_tree_spread"
+            android:title="@string/pref_tree_spread_title"
+            android:summary="@string/pref_tree_spread_summary"
+            android:defaultValue="50"
+            android:max="100"
+            app:min="0"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/pref_effects_seasonal_cat_4_title">
+        <SwitchPreferenceCompat
+            android:key="pref_bushes_enabled"
+            android:title="@string/pref_effects_seasonal_cat_4_title"
+            android:summary="@string/pref_bushes_enabled_summary"
+            android:defaultValue="true" />
+
+        <SeekBarPreference
+            android:key="pref_bush_density"
+            android:title="@string/pref_bush_density_title"
+            android:summary="@string/pref_bush_density_summary"
+            android:defaultValue="30"
+            android:max="100"
+            app:min="0"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="true"
+            android:dependency="pref_bushes_enabled" />
+
+        <SeekBarPreference
+            android:key="pref_bush_size"
+            android:title="@string/pref_bush_size_title"
+            android:summary="@string/pref_bush_size_summary"
+            android:defaultValue="100"
+            android:max="200"
+            app:min="50"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="true"
+            android:dependency="pref_bushes_enabled" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_berries_enabled"
+            android:title="@string/pref_berries_enabled_title"
+            android:summary="@string/pref_berries_enabled_summary"
+            android:defaultValue="true"
+            android:dependency="pref_bushes_enabled" />
+
+        <SeekBarPreference
+            android:key="pref_berry_density"
+            android:title="@string/pref_berry_density_title"
+            android:summary="@string/pref_berry_density_summary"
+            android:defaultValue="30"
+            android:max="100"
+            app:min="0"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="true"
+            android:dependency="pref_berries_enabled" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/pref_cat_advanced_title">
+        <Preference
+            android:key="pref_nav_trees_advanced"
+            android:title="@string/pref_nav_trees_advanced_title"
+            android:summary="@string/pref_nav_trees_advanced_summary"
+            app:fragment="info.olli.weatherlwp.settings.XmlPreferenceFragment">
+            <extra android:name="xml" android:value="pref_scene_trees_advanced" />
+        </Preference>
+    </PreferenceCategory>
+
+</PreferenceScreen>

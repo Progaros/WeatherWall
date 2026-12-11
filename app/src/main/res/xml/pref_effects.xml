@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory android:title="@string/pref_effects_cat_2_title">
+        <SeekBarPreference
+            android:key="pref_night_shade_strength"
+            android:title="@string/pref_night_shade_strength_title"
+            android:summary="@string/pref_night_shade_strength_summary"
+            android:defaultValue="35"
+            android:max="100"
+            app:min="0"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="true" />
+
+        <info.olli.weatherlwp.settings.ToggleNavPreference
+            android:key="pref_parallax_enabled"
+            android:title="@string/pref_parallax_enabled_title"
+            android:summary="@string/pref_parallax_enabled_summary"
+            android:defaultValue="true"
+            app:fragment="info.olli.weatherlwp.settings.XmlPreferenceFragment">
+            <extra android:name="xml" android:value="pref_effects_parallax" />
+        </info.olli.weatherlwp.settings.ToggleNavPreference>
+
+        <Preference
+            android:key="pref_nav_sky"
+            android:title="@string/pref_nav_sky_title"
+            android:summary="@string/pref_nav_sky_summary"
+            app:fragment="info.olli.weatherlwp.settings.XmlPreferenceFragment">
+            <extra android:name="xml" android:value="pref_effects_sky" />
+        </Preference>
+
+        <Preference
+            android:key="pref_nav_shadows"
+            android:title="@string/pref_nav_shadows_title"
+            android:summary="@string/pref_nav_shadows_summary"
+            app:fragment="info.olli.weatherlwp.settings.XmlPreferenceFragment">
+            <extra android:name="xml" android:value="pref_effects_shadows" />
+        </Preference>
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/pref_effects_cat_3_title">
+        <info.olli.weatherlwp.settings.ToggleNavPreference
+            android:key="pref_clouds_enabled"
+            android:title="@string/pref_clouds_enabled_title"
+            android:summary="@string/pref_clouds_enabled_summary"
+            android:defaultValue="true"
+            app:fragment="info.olli.weatherlwp.settings.XmlPreferenceFragment">
+            <extra android:name="xml" android:value="pref_effects_clouds" />
+        </info.olli.weatherlwp.settings.ToggleNavPreference>
+
+        <info.olli.weatherlwp.settings.ToggleNavPreference
+            android:key="pref_weather_enabled"
+            android:title="@string/pref_weather_enabled_title"
+            android:summary="@string/pref_weather_enabled_summary"
+            android:defaultValue="true"
+            app:fragment="info.olli.weatherlwp.settings.XmlPreferenceFragment">
+            <extra android:name="xml" android:value="pref_effects_weather_shadows" />
+        </info.olli.weatherlwp.settings.ToggleNavPreference>
+
+        <info.olli.weatherlwp.settings.ToggleNavPreference
+            android:key="pref_vignette_enabled"
+            android:title="@string/pref_vignette_enabled_title"
+            android:summary="@string/pref_vignette_enabled_summary"
+            android:defaultValue="false"
+            app:fragment="info.olli.weatherlwp.settings.XmlPreferenceFragment">
+            <extra android:name="xml" android:value="pref_effects_vignette" />
+        </info.olli.weatherlwp.settings.ToggleNavPreference>
+    </PreferenceCategory>
+
+</PreferenceScreen>
