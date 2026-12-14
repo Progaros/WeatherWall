@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory android:title="@string/pref_effects_weather_shadows_cat_3_title">
+        <SwitchPreferenceCompat
+            android:key="pref_mountain_shadows_enabled"
+            android:title="@string/pref_mountain_shadows_enabled_title"
+            android:summary="@string/pref_mountain_shadows_enabled_summary"
+            android:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_tree_shadows_enabled"
+            android:title="@string/pref_tree_shadows_enabled_title"
+            android:summary="@string/pref_tree_shadows_enabled_summary"
+            android:defaultValue="true" />
+
+        <SeekBarPreference
+            android:key="pref_shadow_strength"
+            android:title="@string/pref_shadow_strength_title"
+            android:summary="@string/pref_shadow_strength_summary"
+            android:defaultValue="50"
+            android:max="100"
+            app:min="0"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="true" />
+    </PreferenceCategory>
+
+</PreferenceScreen>

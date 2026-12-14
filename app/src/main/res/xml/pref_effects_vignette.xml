@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory android:title="@string/pref_effects_vignette_cat_2_title">
+        <SeekBarPreference
+            android:key="pref_vignette_bottom_distance"
+            android:title="@string/pref_vignette_bottom_distance_title"
+            android:summary="@string/pref_vignette_bottom_distance_summary"
+            android:defaultValue="14"
+            android:max="50"
+            app:min="0"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="true" />
+
+        <SeekBarPreference
+            android:key="pref_vignette_bottom_fade"
+            android:title="@string/pref_vignette_bottom_fade_title"
+            android:summary="@string/pref_vignette_bottom_fade_summary"
+            android:defaultValue="23"
+            android:max="50"
+            app:min="5"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="true" />
+
+        <SeekBarPreference
+            android:key="pref_vignette_bottom_alpha"
+            android:title="@string/pref_vignette_bottom_alpha_title"
+            android:summary="@string/pref_vignette_bottom_alpha_summary"
+            android:defaultValue="51"
+            android:max="100"
+            app:min="0"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/pref_cat_advanced_title">
+        <Preference
+            android:key="pref_nav_vignette_advanced"
+            android:title="@string/pref_nav_vignette_advanced_title"
+            android:summary="@string/pref_nav_vignette_advanced_summary"
+            app:fragment="info.olli.weatherlwp.settings.XmlPreferenceFragment">
+            <extra android:name="xml" android:value="pref_effects_vignette_advanced" />
+        </Preference>
+    </PreferenceCategory>
+
+</PreferenceScreen>

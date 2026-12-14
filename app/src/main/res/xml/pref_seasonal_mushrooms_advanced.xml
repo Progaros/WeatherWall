@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory android:title="@string/pref_nav_mushroom_clusters_title">
+        <SwitchPreferenceCompat
+            android:key="pref_mushroom_cluster_enabled"
+            android:title="@string/pref_mushroom_cluster_enabled_title"
+            android:summary="@string/pref_mushroom_cluster_enabled_summary"
+            android:defaultValue="false" />
+
+        <SeekBarPreference
+            android:key="pref_mushroom_cluster_density"
+            android:title="@string/pref_mushroom_cluster_density_title"
+            android:summary="@string/pref_mushroom_cluster_density_summary"
+            android:defaultValue="30"
+            android:max="100"
+            app:min="0"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="true"
+            android:dependency="pref_mushroom_cluster_enabled" />
+
+        <SeekBarPreference
+            android:key="pref_mushroom_cluster_radius"
+            android:title="@string/pref_mushroom_cluster_radius_title"
+            android:summary="@string/pref_mushroom_cluster_radius_summary"
+            android:defaultValue="25"
+            android:max="100"
+            app:min="0"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="true"
+            android:dependency="pref_mushroom_cluster_enabled" />
+
+        <SeekBarPreference
+            android:key="pref_mushroom_cluster_min_count"
+            android:title="@string/pref_mushroom_cluster_min_count_title"
+            android:summary="@string/pref_mushroom_cluster_min_count_summary"
+            android:defaultValue="2"
+            android:max="10"
+            app:min="1"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="true"
+            android:dependency="pref_mushroom_cluster_enabled" />
+
+        <SeekBarPreference
+            android:key="pref_mushroom_cluster_max_count"
+            android:title="@string/pref_mushroom_cluster_max_count_title"
+            android:summary="@string/pref_mushroom_cluster_max_count_summary"
+            android:defaultValue="5"
+            android:max="15"
+            app:min="2"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="true"
+            android:dependency="pref_mushroom_cluster_enabled" />
+
+        <SeekBarPreference
+            android:key="pref_mushroom_cluster_falloff"
+            android:title="@string/pref_mushroom_cluster_falloff_title"
+            android:summary="@string/pref_mushroom_cluster_falloff_summary"
+            android:defaultValue="50"
+            android:max="100"
+            app:min="0"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="true"
+            android:dependency="pref_mushroom_cluster_enabled" />
+
+        <SeekBarPreference
+            android:key="pref_mushroom_cluster_noise"
+            android:title="@string/pref_mushroom_cluster_noise_title"
+            android:summary="@string/pref_mushroom_cluster_noise_summary"
+            android:defaultValue="30"
+            android:max="100"
+            app:min="0"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="true"
+            android:dependency="pref_mushroom_cluster_enabled" />
+    </PreferenceCategory>
+
+</PreferenceScreen>

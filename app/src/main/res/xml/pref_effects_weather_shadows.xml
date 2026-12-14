@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory android:title="@string/pref_effects_weather_shadows_cat_2_title">
+        <SeekBarPreference
+            android:key="pref_weather_intensity"
+            android:title="@string/pref_weather_intensity_title"
+            android:summary="@string/pref_weather_intensity_summary"
+            android:defaultValue="100"
+            android:max="200"
+            app:min="25"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="true" />
+
+        <SeekBarPreference
+            android:key="pref_weather_layers"
+            android:title="@string/pref_weather_layers_title"
+            android:summary="@string/pref_weather_layers_summary"
+            android:defaultValue="3"
+            android:max="5"
+            app:min="1"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/pref_cat_advanced_title">
+        <Preference
+            android:key="pref_nav_weather_advanced"
+            android:title="@string/pref_nav_weather_advanced_title"
+            android:summary="@string/pref_nav_weather_advanced_summary"
+            app:fragment="info.olli.weatherlwp.settings.XmlPreferenceFragment">
+            <extra android:name="xml" android:value="pref_effects_weather_advanced" />
+        </Preference>
+    </PreferenceCategory>
+
+</PreferenceScreen>

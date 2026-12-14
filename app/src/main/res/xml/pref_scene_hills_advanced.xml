@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory android:title="@string/pref_nav_hills_advanced_title">
+        <SeekBarPreference
+            android:key="pref_hill_lower_start"
+            android:title="@string/pref_hill_lower_start_title"
+            android:summary="@string/pref_hill_lower_start_summary"
+            android:defaultValue="60"
+            android:max="70"
+            app:min="30"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="true" />
+
+        <SeekBarPreference
+            android:key="pref_hill_upper_end"
+            android:title="@string/pref_hill_upper_end_title"
+            android:summary="@string/pref_hill_upper_end_summary"
+            android:defaultValue="95"
+            android:max="100"
+            app:min="60"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="true" />
+
+        <SeekBarPreference
+            android:key="pref_hill_distance"
+            android:title="@string/pref_hill_distance_title"
+            android:summary="@string/pref_hill_distance_summary"
+            android:defaultValue="0"
+            android:max="100"
+            app:min="0"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="true" />
+
+        <SeekBarPreference
+            android:key="pref_hill_depth_spread"
+            android:title="@string/pref_hill_depth_spread_title"
+            android:summary="@string/pref_hill_depth_spread_summary"
+            android:defaultValue="100"
+            android:max="100"
+            app:min="0"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="true" />
+    </PreferenceCategory>
+
+</PreferenceScreen>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory android:title="@string/pref_nav_foliage_advanced_title">
+        <SeekBarPreference
+            android:key="pref_foliage_under_tree_bias"
+            android:title="@string/pref_foliage_under_tree_bias_title"
+            android:summary="@string/pref_foliage_under_tree_bias_summary"
+            android:defaultValue="60"
+            android:max="100"
+            app:min="0"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="true" />
+
+        <SeekBarPreference
+            android:key="pref_foliage_matching_tree_bias"
+            android:title="@string/pref_foliage_matching_tree_bias_title"
+            android:summary="@string/pref_foliage_matching_tree_bias_summary"
+            android:defaultValue="80"
+            android:max="100"
+            app:min="0"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="true" />
+
+        <SeekBarPreference
+            android:key="pref_foliage_wind_scatter_strength"
+            android:title="@string/pref_foliage_wind_scatter_strength_title"
+            android:summary="@string/pref_foliage_wind_scatter_strength_summary"
+            android:defaultValue="40"
+            android:max="100"
+            app:min="0"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="true" />
+
+        <SeekBarPreference
+            android:key="pref_foliage_wind_direction"
+            android:title="@string/pref_foliage_wind_direction_title"
+            android:summary="@string/pref_foliage_wind_direction_summary"
+            android:defaultValue="0"
+            android:max="360"
+            app:min="0"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="true" />
+
+        <SeekBarPreference
+            android:key="pref_foliage_random_scatter"
+            android:title="@string/pref_foliage_random_scatter_title"
+            android:summary="@string/pref_foliage_random_scatter_summary"
+            android:defaultValue="30"
+            android:max="100"
+            app:min="0"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="true" />
+    </PreferenceCategory>
+
+</PreferenceScreen>

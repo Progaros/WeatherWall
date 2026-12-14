@@ -1,0 +1,216 @@
+when:
+  event: [push, pull_request, manual]
+
+steps:
+  # 1. Prepare & Download Dependencies
+  - name: prepare
+    # DEFINE ANCHOR HERE: &img
+    image: &img ghcr.io/cirruslabs/android-sdk:35
+    environment:
+      # DEFINE ANCHOR HERE: &cache_path
+      GRADLE_USER_HOME: &cache_path .gradle
+    commands:
+      - chmod +x gradlew
+      # Signals when Google stops rejecting this runner's IP, so the mirror can be dropped again
+      - curl -sS -o /dev/null -w 'dl.google.com=%{http_code}\n' --max-time 30 https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/8.11.1/gradle-8.11.1.pom || true
+      - ./gradlew :app:dependencies --no-daemon
+      - yes | sdkmanager --licenses || true
+
+  # 2. Lint Analysis
+  - name: lint
+    image: *img  # Reuse anchor
+    environment:
+      GRADLE_USER_HOME: *cache_path  # Reuse anchor
+    commands:
+      - ./gradlew lintDebug --no-daemon
+      - echo "Lint report available at app/build/reports/lint-results-debug.html"
+    when:
+      event: [pull_request, push, manual]
+
+  # 3. Unit Tests
+  - name: test
+    image: *img
+    environment:
+      GRADLE_USER_HOME: *cache_path
+    commands:
+      - ./gradlew testDebugUnitTest --no-daemon
+
+  # 4. Build APK
+  - name: build
+    image: *img
+    environment:
+      GRADLE_USER_HOME: *cache_path
+    commands:
+      - ./gradlew assembleRelease --no-daemon
+      - ./gradlew -q :app:printVersionName --no-daemon > .version
+      - |
+        if [ "$(grep -c '' .version)" != 1 ] || ! grep -Eqx '[0-9A-Za-z._-]+' .version; then
+          echo "printVersionName returned an empty or invalid version:"
+          cat .version
+          exit 1
+        fi
+      - VERSION=$(cat .version)
+      - echo "Built version $VERSION"
+      - cp app/build/outputs/apk/release/app-release.apk "WeatherWall-v$VERSION.apk"
+    when:
+      branch: main
+      event: push
+
+  # 5. Publish Release
+  - name: release
+    image: curlimages/curl:8.6.0
+    environment:
+      FORGEJO_TOKEN:
+        from_secret: forgejo_token
+    commands:
+      - VERSION=$(cat .version)
+      - APK_FILE="WeatherWall-v$VERSION.apk"
+      - |
+        echo "Checking release v$VERSION..."
+        HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" -H "Authorization: token $FORGEJO_TOKEN" "https://git.olli.info/api/v1/repos/Oliver/WeatherWall/releases/tags/v$VERSION")
+        
+        if [ "$HTTP_CODE" = "200" ]; then 
+          echo "Release v$VERSION already exists. Skipping."
+          exit 0
+        fi
+
+        echo "Creating release v$VERSION..."
+        CREATE_CODE=$(curl -sS -o release.json -w '%{http_code}' -X POST -H "Authorization: token $FORGEJO_TOKEN" -H "Content-Type: application/json" \
+          -d "{\"tag_name\": \"v$VERSION\", \"name\": \"v$VERSION\", \"body\": \"Automated release v$VERSION\"}" \
+          "https://git.olli.info/api/v1/repos/Oliver/WeatherWall/releases")
+
+        if [ "$CREATE_CODE" != "201" ]; then
+          echo "Error creating release (HTTP $CREATE_CODE). Response:"
+          cat release.json
+          exit 1
+        fi
+
+        # The release object's own id is its first key; nested ids (author, assets) come later.
+        REL_ID=$(tr -d '\r\n' < release.json | grep -oE '^[[:space:]]*\{[[:space:]]*"id"[[:space:]]*:[[:space:]]*[0-9]+' | grep -oE '[0-9]+$' || true)
+
+        if [ -z "$REL_ID" ]; then
+          echo "Could not parse release id. Response:"
+          cat release.json
+          exit 1
+        fi
+
+        echo "Uploading $APK_FILE..."
+        curl -sS --fail-with-body -X POST -H "Authorization: token $FORGEJO_TOKEN" -H "Content-Type: application/octet-stream" \
+          --data-binary "@$APK_FILE" \
+          "https://git.olli.info/api/v1/repos/Oliver/WeatherWall/releases/$REL_ID/assets?name=$APK_FILE"
+        
+        echo "Done!"
+    when:
+      branch: main
+      event: push
+
+  # 6. Sync main & Publish Release to GitHub
+  - name: release-github
+    image: *img
+    environment:
+      GITHUB_TOKEN:
+        from_secret: github_token
+    commands:
+      - VERSION=$(cat .version)
+      - APK_FILE="WeatherWall-v$VERSION.apk"
+      - |
+        if [ -z "$GITHUB_TOKEN" ]; then
+          echo "Error: github_token secret is not configured in Woodpecker."
+          exit 1
+        fi
+
+        echo "Force-pushing main branch to GitHub (without tags)..."
+        AUTH_B64=$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 | tr -d '\r\n')
+        git -c safe.directory='*' \
+          -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $AUTH_B64" \
+          push --force https://github.com/Progaros/WeatherWall.git HEAD:refs/heads/main
+
+        echo "Checking GitHub release v$VERSION..."
+        HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" \
+          -H "Authorization: Bearer $GITHUB_TOKEN" \
+          -H "Accept: application/vnd.github+json" \
+          -H "X-GitHub-Api-Version: 2022-11-28" \
+          "https://api.github.com/repos/Progaros/WeatherWall/releases/tags/v$VERSION")
+
+        if [ "$HTTP_CODE" = "200" ]; then
+          echo "GitHub release v$VERSION already exists. Skipping creation."
+        else
+          echo "Creating GitHub release v$VERSION..."
+          CREATE_CODE=$(curl -sS -o gh_release.json -w '%{http_code}' -X POST \
+            -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            -H "Content-Type: application/json" \
+            -d "{\"tag_name\": \"v$VERSION\", \"target_commitish\": \"main\", \"name\": \"v$VERSION\", \"body\": \"Automated release v$VERSION\"}" \
+            "https://api.github.com/repos/Progaros/WeatherWall/releases")
+
+          if [ "$CREATE_CODE" != "201" ]; then
+            echo "Error creating GitHub release (HTTP $CREATE_CODE). Response:"
+            cat gh_release.json
+            exit 1
+          fi
+
+          REL_ID=$(tr -d '\r\n' < gh_release.json | grep -oE '"id"[[:space:]]*:[[:space:]]*[0-9]+' | head -n 1 | grep -oE '[0-9]+$' || true)
+
+          if [ -z "$REL_ID" ]; then
+            echo "Could not parse GitHub release id. Response:"
+            cat gh_release.json
+            exit 1
+          fi
+
+          echo "Uploading $APK_FILE to GitHub..."
+          curl -sS --fail-with-body -X POST \
+            -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            -H "Content-Type: application/vnd.android.package-archive" \
+            --data-binary "@$APK_FILE" \
+            "https://uploads.github.com/repos/Progaros/WeatherWall/releases/$REL_ID/assets?name=$APK_FILE"
+        fi
+
+        echo "Pruning older GitHub releases (keeping only v$VERSION)..."
+        curl -sS --fail -o gh_releases.json \
+          -H "Authorization: Bearer $GITHUB_TOKEN" \
+          -H "Accept: application/vnd.github+json" \
+          -H "X-GitHub-Api-Version: 2022-11-28" \
+          "https://api.github.com/repos/Progaros/WeatherWall/releases?per_page=100"
+
+        awk -v keep="v$VERSION" '
+          BEGIN { q = sprintf("%c", 34) }
+          index($0, "/repos/Progaros/WeatherWall/releases/") && !index($0, "/assets") {
+            n = split($0, a, "/releases/")
+            if (n >= 2) {
+              split(a[2], b, q)
+              if (b[1] ~ /^[0-9]+$/) id = b[1]
+            }
+          }
+          index($0, q "tag_name" q ":") {
+            n = split($0, a, q)
+            if (n >= 4 && id != "" && a[4] != keep) print id
+            id = ""
+          }
+        ' gh_releases.json | while IFS= read -r OLD_REL_ID; do
+          [ -n "$OLD_REL_ID" ] || continue
+          echo "  Deleting old GitHub release id=$OLD_REL_ID"
+          curl -sS --fail -X DELETE \
+            -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/Progaros/WeatherWall/releases/$OLD_REL_ID" >/dev/null
+        done
+
+        echo "Pruning older GitHub tags (keeping only v$VERSION)..."
+        OLD_TAGS=$(git -c safe.directory='*' \
+          -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $AUTH_B64" \
+          ls-remote --tags --refs https://github.com/Progaros/WeatherWall.git \
+          | awk -v keep="refs/tags/v$VERSION" '$2 != keep { sub("refs/tags/", "", $2); print $2 }')
+        if [ -n "$OLD_TAGS" ]; then
+          git -c safe.directory='*' \
+            -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $AUTH_B64" \
+            push https://github.com/Progaros/WeatherWall.git --delete $OLD_TAGS
+        fi
+
+        echo "GitHub release v$VERSION done!"
+    when:
+      branch: main
+      event: push
